@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 import httpx
 
 
-PROCESSED_DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
+PROCESSED_DATA_DIR = Path(__file__).resolve().parents[1] / "backend" / "data" / "processed"
 INPUT_PATH = PROCESSED_DATA_DIR / "artworks.jsonl"
 OUTPUT_PATH = PROCESSED_DATA_DIR / "artworks_with_images.jsonl"
 MET_API_URL = "https://collectionapi.metmuseum.org/public/collection/v1/objects/"
