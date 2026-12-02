@@ -15,11 +15,17 @@ export default function Header() {
                      justify-between gap-x-6 gap-y-2 py-4
                      sm:grid sm:grid-cols-[1fr_auto_1fr]"
         >
-          <Link to="/" className="font-display text-2xl font-semibold">
+          <Link
+            to="/"
+            className="relative z-30 font-display text-2xl font-semibold"
+          >
             Art Explorer
           </Link>
 
-          <nav aria-label="Main navigation" className="flex items-center gap-6">
+          <nav
+            aria-label="Main navigation"
+            className="relative z-30 flex items-center gap-6"
+          >
             {navigation.map(({ label, to }) => (
               <NavLink
                 key={to}

@@ -1,28 +1,39 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router";
+import HeroSection from "../components/home/HeroSection";
+import CategorySection, {
+  type CategoryPreview,
+} from "../components/home/CategorySection";
+import FeaturedArtworks from "../components/home/FeaturedArtworks";
+
+import { sampleArtworks } from "../data/sampleArtworks";
+import { ArtworkCategory } from "../types/artwork";
+
+const HOME_CATEGORIES: readonly ArtworkCategory[] = [
+  ArtworkCategory.Painting,
+  ArtworkCategory.Sculpture,
+  ArtworkCategory.Drawing,
+  ArtworkCategory.Print,
+  ArtworkCategory.Photography,
+];
+
+const categoryPreviews: CategoryPreview[] = HOME_CATEGORIES.flatMap(
+  (category) => {
+    const artwork =
+      sampleArtworks.find(
+        (artwork) => artwork.category === category && artwork.is_highlight,
+      ) ?? sampleArtworks.find((artwork) => artwork.category === category);
+
+    return artwork ? [{ category, artwork }] : [];
+  },
+);
+
+const featuredArtworks = sampleArtworks.slice(0, 4);
 
 export default function HomePage() {
   return (
-    <section className="space-y-6 py-12">
-      <h1 className="text-4xl font-semibold sm:text-5xl">
-        Discover Art with a Deeper Perspective
-      </h1>
-
-      <p className="max-w-xl text-lg text-muted">
-        Explore remarkable artworks from The Metropolitan Museum of Art and
-        discover AI-powered insights into their stories, context, and
-        connections.
-      </p>
-
-      <Link
-        to="/explore"
-        className="inline-flex items-center gap-2 rounded-lg
-                   bg-accent px-5 py-3 font-semibold text-on-accent
-                   transition-colors hover:bg-accent-hover"
-      >
-        Explore Artworks
-        <ArrowRight size={20} aria-hidden="true" />
-      </Link>
-    </section>
+    <div className="space-y-12 py-8 lg:space-y-16">
+      <HeroSection />
+      <CategorySection categories={categoryPreviews} />
+      <FeaturedArtworks artworks={featuredArtworks} />
+    </div>
   );
 }
