@@ -18,6 +18,10 @@
 }
 
 @layer base {
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
   :root {
     color-scheme: dark;
     font-synthesis: none;

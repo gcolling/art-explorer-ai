@@ -1,8 +1,20 @@
+import {
+  ARTWORK_SORT_OPTIONS,
+  isArtworkSort,
+  type ArtworkSort,
+} from "../../utils/artworkSearch";
+
 type ResultsToolbarProps = {
   resultCount: number;
+  sort: ArtworkSort;
+  onSortChange: (sort: ArtworkSort) => void;
 };
 
-export default function ResultsToolbar({ resultCount }: ResultsToolbarProps) {
+export default function ResultsToolbar({
+  resultCount,
+  sort,
+  onSortChange,
+}: ResultsToolbarProps) {
   return (
     <div
       className="flex flex-wrap items-center
@@ -15,18 +27,22 @@ export default function ResultsToolbar({ resultCount }: ResultsToolbarProps) {
       <label className="flex items-center gap-3 text-sm text-muted">
         Sort by
         <select
-          defaultValue="default"
-          disabled
+          value={sort}
+          onChange={(event) => {
+            const value = event.target.value;
+
+            if (isArtworkSort(value)) {
+              onSortChange(value);
+            }
+          }}
           className="rounded-lg border border-border
-                     bg-surface px-3 py-2 text-foreground
-                     disabled:cursor-not-allowed
-                     disabled:opacity-60"
+                     bg-surface px-3 py-2 text-foreground"
         >
-          <option value="default">Collection order</option>
-          <option value="title-asc">Title (A–Z)</option>
-          <option value="title-desc">Title (Z–A)</option>
-          <option value="date-asc">Oldest first</option>
-          <option value="date-desc">Newest first</option>
+          {ARTWORK_SORT_OPTIONS.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </label>
     </div>
