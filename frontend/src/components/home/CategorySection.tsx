@@ -1,11 +1,6 @@
-import type { Artwork, ArtworkCategory } from "../../types/artwork";
+import type { CategoryPreview } from "../../types/artworkApi";
 
 import CategoryCard from "./CategoryCard";
-
-export type CategoryPreview = {
-  category: ArtworkCategory;
-  artwork: Artwork;
-};
 
 type CategorySectionProps = {
   categories: readonly CategoryPreview[];

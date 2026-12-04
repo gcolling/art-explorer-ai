@@ -12,7 +12,7 @@ INPUT_PATH = (
 )
 
 OUTPUT_PATH = (
-    ROOT_DIR / "frontend" / "src" / "data" / "artworks.sample.json"
+    ROOT_DIR / "backend" / "data" / "artworks.sample.json"
 )
 
 RANDOM_SEED = 42

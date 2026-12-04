@@ -5,7 +5,7 @@ import {
 } from "../../utils/artworkSearch";
 
 type ResultsToolbarProps = {
-  resultCount: number;
+  resultCount: number | null;
   sort: ArtworkSort;
   onSortChange: (sort: ArtworkSort) => void;
 };
@@ -21,7 +21,9 @@ export default function ResultsToolbar({
                  justify-between gap-4"
     >
       <p aria-live="polite" className="text-sm text-muted">
-        {resultCount} {resultCount === 1 ? "artwork" : "artworks"}
+        {resultCount === null
+          ? "Artwork collection"
+          : `${resultCount} ${resultCount === 1 ? "artwork" : "artworks"}`}
       </p>
 
       <label className="flex items-center gap-3 text-sm text-muted">

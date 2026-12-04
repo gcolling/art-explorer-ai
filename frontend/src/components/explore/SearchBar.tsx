@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Search, X } from "lucide-react";
 
+import { MAX_SEARCH_QUERY_LENGTH } from "../../utils/artworkSearch";
+
 type SearchBarProps = {
   query: string;
   onSearch: (query: string) => void;
@@ -34,6 +36,7 @@ export default function SearchBar({ query, onSearch }: SearchBarProps) {
           type="search"
           aria-label="Search artworks"
           placeholder="Search artworks, artists, or themes..."
+          maxLength={MAX_SEARCH_QUERY_LENGTH}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           className="min-w-0 w-full bg-transparent

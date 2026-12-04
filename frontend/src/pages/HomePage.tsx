@@ -1,11 +1,19 @@
 import HeroSection from "../components/home/HeroSection";
-import CategorySection, {
-  type CategoryPreview,
-} from "../components/home/CategorySection";
+import CategorySection from "../components/home/CategorySection";
 import FeaturedArtworks from "../components/home/FeaturedArtworks";
 
-import { sampleArtworks } from "../data/sampleArtworks";
-import { ArtworkCategory } from "../types/artwork";
+import { ApiLoading, ApiFailure } from "../components/common/ApiStatus";
+
+import {
+  CATEGORY_PREVIEWS_PATH,
+  FEATURED_ARTWORKS_PATH,
+} from "../api/artworks";
+
+import type { CategoryPreview } from "../types/artworkApi";
+
+import { useApiResource } from "../hooks/useApiResource";
+
+import { ArtworkCategory, type Artwork } from "../types/artwork";
 
 const HOME_CATEGORIES: readonly ArtworkCategory[] = [
   ArtworkCategory.Painting,
@@ -15,25 +23,55 @@ const HOME_CATEGORIES: readonly ArtworkCategory[] = [
   ArtworkCategory.Photography,
 ];
 
-const categoryPreviews: CategoryPreview[] = HOME_CATEGORIES.flatMap(
-  (category) => {
-    const artwork =
-      sampleArtworks.find(
-        (artwork) => artwork.category === category && artwork.is_highlight,
-      ) ?? sampleArtworks.find((artwork) => artwork.category === category);
-
-    return artwork ? [{ category, artwork }] : [];
-  },
-);
-
-const featuredArtworks = sampleArtworks.slice(0, 4);
-
 export default function HomePage() {
+  const categories = useApiResource<CategoryPreview[]>(CATEGORY_PREVIEWS_PATH);
+
+  const featured = useApiResource<Artwork[]>(FEATURED_ARTWORKS_PATH);
+
+  const availablePreviews =
+    categories.state.status === "success" ? categories.state.data : [];
+
+  const categoryPreviews = HOME_CATEGORIES.flatMap((category) => {
+    const preview = availablePreviews.find(
+      (item) => item.category === category,
+    );
+
+    return preview ? [preview] : [];
+  });
+
   return (
     <div className="space-y-12 py-8 lg:space-y-16">
       <HeroSection />
-      <CategorySection categories={categoryPreviews} />
-      <FeaturedArtworks artworks={featuredArtworks} />
+
+      {categories.state.status === "loading" && (
+        <ApiLoading message="Loading categories..." />
+      )}
+
+      {categories.state.status === "error" && (
+        <ApiFailure
+          message="Unable to load artwork categories."
+          onRetry={categories.retry}
+        />
+      )}
+
+      {categories.state.status === "success" && (
+        <CategorySection categories={categoryPreviews} />
+      )}
+
+      {featured.state.status === "loading" && (
+        <ApiLoading message="Loading featured artworks..." />
+      )}
+
+      {featured.state.status === "error" && (
+        <ApiFailure
+          message="Unable to load featured artworks."
+          onRetry={featured.retry}
+        />
+      )}
+
+      {featured.state.status === "success" && (
+        <FeaturedArtworks artworks={featured.state.data} />
+      )}
     </div>
   );
 }
