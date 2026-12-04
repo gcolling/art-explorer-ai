@@ -1,12 +1,15 @@
-import { Link, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 
 import ArtworkGrid from "../components/artwork/ArtworkGrid";
+import SearchBar from "../components/explore/SearchBar";
+import CategoryFilters from "../components/explore/CategoryFilters";
+import ResultsToolbar from "../components/explore/ResultsToolbar";
+
 import { sampleArtworks } from "../data/sampleArtworks";
-import { ARTWORK_CATEGORY_LABELS } from "../data/artworkCategories";
-import { isArtworkCategory } from "../types/artwork";
+import { isArtworkCategory, type ArtworkCategory } from "../types/artwork";
 
 export default function ExplorePage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const categoryParam = searchParams.get("category");
 
@@ -17,6 +20,22 @@ export default function ExplorePage() {
   const artworks = selectedCategory
     ? sampleArtworks.filter((artwork) => artwork.category === selectedCategory)
     : sampleArtworks;
+
+  function handleCategoryChange(category: ArtworkCategory | null) {
+    setSearchParams((previous) => {
+      const next = new URLSearchParams(previous);
+
+      if (category === null) {
+        next.delete("category");
+      } else {
+        next.set("category", category);
+      }
+
+      next.delete("page");
+
+      return next;
+    });
+  }
 
   return (
     <section className="space-y-8 py-12">
@@ -29,44 +48,39 @@ export default function ExplorePage() {
         </p>
       </div>
 
-      <section aria-label="Artwork collection" className="space-y-4">
-        <div
-          className="flex flex-wrap items-center
-                        justify-between gap-4"
-        >
-          <p className="text-sm text-muted">
-            {artworks.length} {artworks.length === 1 ? "artwork" : "artworks"}
-            {selectedCategory && (
-              <span>
-                {" · "}
-                {ARTWORK_CATEGORY_LABELS[selectedCategory]}
-              </span>
-            )}
-          </p>
+      <div className="space-y-4">
+        <SearchBar />
 
-          {selectedCategory && (
-            <Link
-              to="/explore"
-              className="text-sm font-semibold text-accent
-                         transition-colors hover:text-accent-hover"
-            >
-              Clear category
-            </Link>
-          )}
-        </div>
+        <CategoryFilters
+          selectedCategory={selectedCategory}
+          onCategoryChange={handleCategoryChange}
+        />
+      </div>
+
+      <section aria-label="Artwork collection" className="space-y-4">
+        <ResultsToolbar resultCount={artworks.length} />
 
         {artworks.length > 0 ? (
           <ArtworkGrid artworks={artworks} />
         ) : (
           <div
             className="rounded-xl border border-border
-                          bg-surface px-6 py-12 text-center"
+                       bg-surface px-6 py-12 text-center"
           >
             <h2 className="text-xl font-semibold">No artworks found</h2>
 
             <p className="mt-2 text-muted">
               There are currently no artworks in this category.
             </p>
+
+            <button
+              type="button"
+              onClick={() => handleCategoryChange(null)}
+              className="mt-5 font-semibold text-accent
+                         transition-colors hover:text-accent-hover"
+            >
+              Clear category
+            </button>
           </div>
         )}
       </section>
