@@ -5,9 +5,13 @@ import ArtworkThumbnail from "./ArtworkThumbnail";
 
 type ArtworkCardProps = {
   artwork: Artwork;
+  exploreSearch?: string;
 };
 
-export default function ArtworkCard({ artwork }: ArtworkCardProps) {
+export default function ArtworkCard({
+  artwork,
+  exploreSearch = "",
+}: ArtworkCardProps) {
   const artistName = artwork.artist_name?.trim() || "Unknown artist";
 
   const metadata = [
@@ -21,6 +25,7 @@ export default function ArtworkCard({ artwork }: ArtworkCardProps) {
   return (
     <Link
       to={`/artworks/${artwork.object_id}`}
+      state={{ exploreSearch }}
       className="group flex h-full flex-col overflow-hidden
                  rounded-xl border border-border bg-surface
                  transition-colors hover:border-accent"

@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 
 import ArtworkGrid from "../components/artwork/ArtworkGrid";
 import SearchBar from "../components/explore/SearchBar";
@@ -19,6 +19,7 @@ import {
 
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
 
   const query = searchParams.get("q") ?? "";
 
@@ -139,7 +140,7 @@ export default function ExplorePage() {
 
         {artworks.length > 0 ? (
           <>
-            <ArtworkGrid artworks={artworks} />
+            <ArtworkGrid artworks={artworks} exploreSearch={search} />
 
             <Pagination
               currentPage={currentPage}

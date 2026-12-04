@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useMatch } from "react-router";
 import PageContainer from "./PageContainer";
 
 const navigation = [
@@ -7,6 +7,8 @@ const navigation = [
 ];
 
 export default function Header() {
+  const isArtworkDetail = useMatch("/artworks/:objectId") !== null;
+
   return (
     <header className="border-b border-border bg-background">
       <PageContainer>
@@ -34,7 +36,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   `border-b-2 py-1 text-base font-semibold
                    transition-colors ${
-                     isActive
+                     isActive || (to === "/explore" && isArtworkDetail)
                        ? "border-accent text-accent"
                        : "border-transparent text-foreground hover:text-accent"
                    }`
